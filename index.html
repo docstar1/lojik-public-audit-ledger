@@ -1,195 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>LojikVantage&trade; | by LojikX&trade; &mdash; Public Prediction &amp; Evaluation Archive</title>
-<meta name="description" content="LojikVantage(TM) by LojikX(TM): a public monthly prediction and evaluation archive. Download the masked predictions, the us-vs-competitors scorecard and the verified win proofs." />
-<meta name="theme-color" content="#F5F5F7" />
-<meta property="og:title" content="LojikVantage(TM) | by LojikX(TM) &mdash; Public Prediction &amp; Evaluation Archive" />
-<meta property="og:description" content="Monthly masked predictions, us-vs-competitors scorecards and three-date verified win proofs, published as downloadable CSV." />
-<meta property="og:type" content="website" />
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<style>
-:root{
-  --canvas:#F5F5F7; --surface:#FFFFFF; --surface2:#FBFBFD;
-  --ink:#1D1D1F; --ink2:#6E6E73; --ink3:#86868B;
-  --blue:#0071E3; --blue-tint:#EAF3FE;
-  --green:#1D8348; --green-tint:#E8F8EE;
-  --violet:#6E56CF; --violet-tint:#F1EDFE;
-  --line:rgba(0,0,0,.08); --line2:rgba(0,0,0,.14);
-  --radius:20px; --shadow:0 4px 24px rgba(0,0,0,.05);
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-*{box-sizing:border-box;}
-html{-webkit-text-size-adjust:100%;}
-body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;}
-a{color:var(--blue);text-decoration:none;}
-h1,h2{margin:0;letter-spacing:-.02em;font-weight:600;}
-p{margin:0;}
-.muted{color:var(--ink2);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px 72px;}
-header.top{position:sticky;top:0;z-index:40;background:rgba(245,245,247,.85);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
-  border-bottom:1px solid var(--line);padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;
-  align-items:center;justify-content:space-between;}
-.brand{font-size:19px;font-weight:600;letter-spacing:-.02em;}
-.brand .by{color:var(--ink2);font-weight:500;}
-.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;
-  background:var(--green-tint);border:1px solid rgba(29,131,72,.22);color:var(--green);font-size:12.5px;font-weight:600;}
-.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);}
-h2{font-size:21px;margin:40px 0 6px;display:flex;align-items:center;gap:10px;}
-h2::before{content:"";width:4px;height:20px;background:var(--blue);border-radius:2px;}
-.sub{color:var(--ink2);font-size:13.5px;margin:0 0 16px;max-width:94ch;}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
-.kpis{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));}
-.kpi{padding:22px;}
-.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
-.kpi-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:600;}
-.kpi-value{font-size:40px;font-weight:600;letter-spacing:-.03em;margin:8px 0 2px;font-variant-numeric:tabular-nums;}
-.kpi-sub{font-size:12.5px;color:var(--ink2);}
-.lx-help{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;
-  border:1px solid rgba(0,113,227,.32);background:var(--blue-tint);color:var(--blue);font-size:10.5px;font-weight:700;
-  cursor:help;flex:0 0 auto;user-select:none;outline:none;transition:transform .15s ease;}
-.lx-help:hover,.lx-help:focus-visible{transform:scale(1.14);}
-#lxFloatingTip{position:fixed;z-index:999999;pointer-events:none;max-width:340px;padding:12px 14px;
-  border-radius:14px;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
-  color:var(--ink2);border:1px solid var(--line2);box-shadow:0 12px 40px rgba(0,0,0,.12);font-size:12px;
-  line-height:1.58;text-align:left;opacity:0;transform:translateY(6px);transition:opacity .13s ease,transform .13s ease;}
-#lxFloatingTip.show{opacity:1;transform:none;}
-.pills{display:flex;flex-wrap:wrap;gap:14px;padding:24px;}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;background:var(--blue);
-  color:#fff;font-size:14.5px;font-weight:600;box-shadow:0 8px 22px rgba(0,113,227,.22);
-  transition:transform .16s ease,box-shadow .16s ease;}
-.pill:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,113,227,.3);}
-.pill-icon{font-size:17px;line-height:1;}
-.charts{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));}
-.chart-card{padding:22px;}
-.chart-title{font-size:15px;font-weight:600;}
-.chart-note{font-size:12px;color:var(--ink2);margin-top:4px;}
-.chart-box{position:relative;width:100%;height:340px;margin-top:14px;}
-.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
-table{width:100%;border-collapse:collapse;font-size:13px;}
-th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
-th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);font-weight:600;
-  white-space:nowrap;background:var(--surface2);}
-tbody tr:last-child td{border-bottom:0;}
-td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
-.win{font-weight:600;}
-.us{color:var(--green);font-weight:700;}
-.tier{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;
-  letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;}
-.tier.t1{color:var(--blue);background:var(--blue-tint);}
-.tier.t2{color:var(--violet);background:var(--violet-tint);}
-.tier.t3{color:var(--green);background:var(--green-tint);}
-footer{margin-top:46px;color:var(--ink3);font-size:11.5px;text-align:center;line-height:1.8;}
-@media (max-width:680px){.kpi-value{font-size:32px;}.wrap{padding:0 16px 56px;}header.top{padding:12px 16px;}}
-</style>
-</head>
+<meta charset="utf-8">
+<title>LojikVantage Public Audit Ledger</title>
 <body>
-<header class="top">
-  <div class="brand">LojikVantage&trade; <span class="by">| by LojikX&trade;</span></div>
-  <div class="badge"><span class="dot"></span> All Systems Operational &middot; Monthly Prediction &amp; Evaluation Archive</div>
-</header>
-<main class="wrap">
-
-<h2>Executive Summary</h2>
-<p class="sub">Four headline numbers, then the evidence behind them. Everything on this page is copied verbatim from the audited snapshot and republished every month as a downloadable CSV.</p>
-<div class="kpis"><article class="card kpi"><div class="kpi-top"><span class="kpi-label">Startup Breakout Lift</span><span class="lx-help" tabindex="0" role="button" data-tip="Startup breakout lift: rank the venture-backed companies, back only the top tenth, and count how often you land a $100M+ exit. Our top decile converts at 4.86 times the rate of a random pick from the same universe. The published industry benchmark for the identical job is 1.66 times, so we are 2.93 times stronger than that benchmark." aria-label="What does this mean?">?</span></div><div class="kpi-value">4.86x</div><div class="kpi-sub">Top-Decile Rate Lift vs. PitchBook 1.66x Benchmark</div></article><article class="card kpi"><div class="kpi-top"><span class="kpi-label">VC Manager Breakout Lift</span><span class="lx-help" tabindex="0" role="button" data-tip="Manager breakout lift: rank the venture managers, back only the top tenth, and count how often you land a real breakout company. Our top decile converts at roughly twice the rate of a random pick from the same universe. On the largest audited cohort (2012) that is 51 confirmed breakouts from 144 picks — the highest breakout lift of every methodology scored on that same 1,439-manager universe." aria-label="What does this mean?">?</span></div><div class="kpi-value">2.12x</div><div class="kpi-sub">51/144 Top-Decile Hits — #1 Overall</div></article><article class="card kpi"><div class="kpi-top"><span class="kpi-label">Verified Pension Net IRR Alpha</span><span class="lx-help" tabindex="0" role="button" data-tip="On the official public pension disclosures (25 CalSTRS partnerships, FYE June 2024), the partnerships sitting in the top half of our ranking returned 18.72% net IRR against 7.45% for the bottom half — a 11.28 percentage point alpha, plus 2.20x against 1.72x on money multiple. These are disclosed pension returns, not a back-test." aria-label="What does this mean?">?</span></div><div class="kpi-value">+11.28%</div><div class="kpi-sub">18.72% vs. 7.45% in CalSTRS</div></article><article class="card kpi"><div class="kpi-top"><span class="kpi-label">CSV Publication &amp; Evaluation Cadence</span><span class="lx-help" tabindex="0" role="button" data-tip="Predictions are sealed on the 22nd of each month and graded against the realised outcome at month end. Every monthly file is committed to this repository with a GitHub timestamp, so the archive is independently auditable: download any file and you hold the exact bytes that were published on that date." aria-label="What does this mean?">?</span></div><div class="kpi-value">Monthly</div><div class="kpi-sub">GitHub-Timestamped Monthly Files</div></article></div>
-
-<h2>Monthly Prediction &amp; Evaluation CSV Archive</h2>
-<p class="sub">Every month the platform seals a prediction cohort, publishes it here and then grades it against what actually happened. The three files below are the complete audit trail: the masked predictions, the us-versus-competitors scorecard (every hit <em>and</em> every miss, side by side), and a curated set of verified wins with their three dates.</p>
-<div class="card pills"><a class="pill" href="predictions/2026-12_predictions.csv" download><span class="pill-icon">&#128196;</span><span>Download 2026-12 Predictions CSV (Option B Masked)</span></a><a class="pill" href="scorecard/monthly_scorecard_summary.csv" download><span class="pill-icon">&#128202;</span><span>Download Monthly Us-vs-Competitors Scorecard CSV</span></a><a class="pill" href="scorecard/verified_sample_wins.csv" download><span class="pill-icon">&#127942;</span><span>Download Verified Sample Wins CSV (3-Date Proof)</span></a></div>
-
-<h2>Monthly Archive Index</h2>
-<p class="sub">Every cohort that has ever been sealed, oldest first. Each file is a plain CSV committed with a GitHub timestamp, so the archive is independently auditable: download any file and you hold the exact bytes that were published on that date.</p>
-<div class="tbl-wrap"><table>
-<thead><tr><th>Month</th><th>Sealed</th><th>Rows</th><th>Wins</th><th>Status</th><th>Download</th></tr></thead>
-<tbody><tr><td class="win">2026-10</td><td class="n">2026-10-22</td><td class="n">75</td><td class="n">0</td><td>OPEN — 0 CONFIRMED WINS / 75 OPEN TRACKING / 0 CLOSED MISSES (HORIZON 2031-10-22)</td><td><a href="predictions/2026-10_predictions.csv" download>CSV</a></td></tr><tr><td class="win">2026-11</td><td class="n">2026-11-22</td><td class="n">75</td><td class="n">0</td><td>OPEN — 0 CONFIRMED WINS / 75 OPEN TRACKING / 0 CLOSED MISSES (HORIZON 2031-11-22)</td><td><a href="predictions/2026-11_predictions.csv" download>CSV</a></td></tr><tr><td class="win">2026-12</td><td class="n">2026-12-03</td><td class="n">75</td><td class="n">0</td><td>OPEN — 0 CONFIRMED WINS / 75 OPEN TRACKING / 0 CLOSED MISSES (HORIZON 2031-12-03)</td><td><a href="predictions/2026-12_predictions.csv" download>CSV</a></td></tr></tbody>
-</table></div>
-
-<h2>Performance</h2>
-<p class="sub">The lift comparison puts our numbers next to the published industry benchmarks on identical frozen universes. The trajectory shows how the ranking behaved across every cohort it was graded on, from the 2005 vintage through the live 2026 cohorts.</p>
-<div class="charts">
-  <div class="card chart-card">
-    <div class="chart-title">Breakout Lift Comparison</div>
-    <div class="chart-note">Top-decile hit-rate lift against the published industry benchmarks, on the same frozen universes.</div>
-    <div class="chart-box"><canvas id="lxChartLift"></canvas></div>
-  </div>
-  <div class="card chart-card">
-    <div class="chart-title">Multi-Cohort Out-of-Sample Performance Trajectory (2005&ndash;2026)</div>
-    <div class="chart-note">Each cohort is ranked on frozen data and graded on outcomes realised afterwards. A coin flip is 0.50.</div>
-    <div class="chart-box"><canvas id="lxChartTrajectory"></canvas></div>
-  </div>
-</div>
-
-<h2>Verified Wins Across All Three Win Tiers</h2>
-<p class="sub">Twelve verified wins with the three dates that matter: when we first called it, when it was confirmed, and how much warning that gave. Only the dates and the realised outcome are published &mdash; no scores, no ranks, no features.</p>
-<div class="tbl-wrap"><table>
-<thead><tr><th>Entity</th><th>Win Tier</th><th>&#128197; Initial Prediction Date</th><th>&#127942; Confirmed Win Date</th><th>&#9889; Advance Lead Time</th><th>Confirmed Real-World Outcome</th><th>Competitor Status on Prediction Date</th></tr></thead>
-<tbody><tr><td class="win">Bluefin Labs</td><td><span class="tier t1">Tier 1 — Fast M&amp;A (1-4 mo)</span></td><td class="n">2012-12-31</td><td class="n">2013-02-04</td><td class="n">1 mo</td><td>Bluefin Labs acquired for $80M</td><td>Unranked by track-record rankings — no prior $100M+ exit existed</td></tr><tr><td class="win">Pulse</td><td><span class="tier t1">Tier 1 — Fast M&amp;A (1-4 mo)</span></td><td class="n">2012-12-31</td><td class="n">2013-04-13</td><td class="n">3 mo</td><td>Pulse acquired for $90M</td><td>Unranked by track-record rankings — no prior $100M+ exit existed</td></tr><tr><td class="win">TESARO</td><td><span class="tier t2">Tier 2 — Fast Follow-On (2-4 mo)</span></td><td class="n">2012-12-31</td><td class="n">2013-03-06</td><td class="n">2 mo</td><td>TESARO follow-on round of $91M</td><td>Unranked by track-record rankings — no prior $100M+ exit existed</td></tr><tr><td class="win">LivingSocial</td><td><span class="tier t2">Tier 2 — Fast Follow-On (2-4 mo)</span></td><td class="n">2012-12-31</td><td class="n">2013-02-20</td><td class="n">2 mo</td><td>LivingSocial follow-on round of $110M</td><td>Unranked by track-record rankings — no prior $100M+ exit existed</td></tr><tr><td class="win">Tumblr</td><td><span class="tier t3">Tier 3 — Mega Exit</span></td><td class="n">2012-12-31</td><td class="n">2013-05-20</td><td class="n">4.6 mo</td><td>Tumblr acquired for $1.10B</td><td>Unranked by track-record rankings — no prior $100M+ exit existed</td></tr><tr><td class="win">Waze</td><td><span class="tier t3">Tier 3 — Mega Exit</span></td><td class="n">2012-12-31</td><td class="n">2013-06-11</td><td class="n">5.3 mo</td><td>Waze acquired for $1.10B</td><td>Unranked by track-record rankings — no prior $100M+ exit existed</td></tr><tr><td class="win">Supercell</td><td><span class="tier t3">Tier 3 — Mega Exit</span></td><td class="n">2012-12-31</td><td class="n">2013-10-21</td><td class="n">9.7 mo</td><td>Supercell acquired for $1.50B</td><td>Unranked by track-record rankings — no prior $100M+ exit existed</td></tr><tr><td class="win">WhatsApp</td><td><span class="tier t3">Tier 3 — Mega Exit</span></td><td class="n">2012-12-31</td><td class="n">2014-02-19</td><td class="n">13.6 mo</td><td>WhatsApp acquired for $19.00B</td><td>Unranked by track-record rankings — no prior $100M+ exit existed</td></tr><tr><td class="win">Atomico</td><td><span class="tier t3">Tier 3 — Mega Exit</span></td><td class="n">2012-12-31</td><td class="n">2013-10-21</td><td class="n">9.7 mo</td><td>Portfolio breakout — Supercell acquired for $1.5B</td><td>Unranked by track-record rankings — no prior $100M+ exit existed; ranked by capital scale and deal volume</td></tr><tr><td class="win">Lowercase Capital</td><td><span class="tier t3">Tier 3 — Mega Exit</span></td><td class="n">2012-12-31</td><td class="n">2015-06-30</td><td class="n">30 mo</td><td>Portfolio breakout — OpenDNS acquired for $635M</td><td>Unranked by track-record rankings — no prior $100M+ exit existed; ranked by capital scale and deal volume</td></tr><tr><td class="win">Tiger Global Management</td><td><span class="tier t3">Tier 3 — Mega Exit</span></td><td class="n">2012-12-31</td><td class="n">2015-04-17</td><td class="n">27.5 mo</td><td>Portfolio breakout — Ganji acquired for $446M</td><td>Unranked by track-record rankings — no prior $100M+ exit existed; ranked by capital scale and deal volume</td></tr><tr><td class="win">SingTel Innov8</td><td><span class="tier t3">Tier 3 — Mega Exit</span></td><td class="n">2012-12-31</td><td class="n">2014-03-24</td><td class="n">14.7 mo</td><td>Portfolio breakout — Maker Studios acquired for $500M</td><td>Unranked by track-record rankings — no prior $100M+ exit existed; ranked by capital scale and deal volume</td></tr></tbody>
-</table></div>
-
-<h2>Aggregate Top-10% Bucket Summary</h2>
-<p class="sub">The complete, unfiltered top decile: every pick, every hit and every miss is counted, and the benchmark hit counts come from the same frozen universe. Nothing is filtered after the fact.</p>
-<div class="tbl-wrap"><table>
-<thead><tr><th>Cohort</th><th>Us &mdash; Hits / Picks</th><th>Us &mdash; Misses</th><th>Benchmark</th><th>Benchmark &mdash; Hits / Picks</th><th>Benchmark &mdash; Misses</th><th>Breakout Lift (Us vs Benchmark)</th></tr></thead>
-<tbody><tr><td class="win">Emerging managers with zero prior $100M+ exit</td><td class="n"><span class="us">19 / 101</span></td><td class="n">82</td><td>Preqin / CEPRES Track-Record Rank</td><td class="n">0 / 101 <span class="muted">(cannot rank this cohort)</span></td><td class="n">&mdash;</td><td class="n"><span class="us">2.61x</span> <span class="muted">vs</span> &mdash;</td></tr><tr><td class="win">All VC managers (2012 vintage)</td><td class="n"><span class="us">51 / 144</span></td><td class="n">93</td><td>PitchBook Capital Scale League</td><td class="n">50 / 144</td><td class="n">94</td><td class="n"><span class="us">2.46x</span> <span class="muted">vs</span> 2.11x</td></tr><tr><td class="win">Venture-backed companies</td><td class="n"><span class="us">108 / 1466</span></td><td class="n">1358</td><td>PitchBook Published Benchmark</td><td class="n">37 / 1466</td><td class="n">1429</td><td class="n"><span class="us">4.86x</span> <span class="muted">vs</span> 1.66x</td></tr></tbody>
-</table></div>
-
-<footer>LojikVantage&trade; | by LojikX&trade; &middot; public archive generated 2026-12-03T03:34:25+00:00 &middot; data version vx-2026.10.21-r1<br/>
-Every number on this page is copied verbatim from the audited snapshot. Nothing is synthesised, interpolated or invented.</footer>
-</main>
-<div id="lxFloatingTip" role="tooltip" aria-live="polite"></div>
-<script>
-(function(){
-  var tip=document.getElementById('lxFloatingTip');
-  function place(el){
-    var r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
-    var left=Math.min(Math.max(12,r.left+r.width/2-w/2),window.innerWidth-w-12);
-    var top=r.bottom+10;
-    if(top+h>window.innerHeight-12){top=Math.max(12,r.top-h-10);}
-    tip.style.left=left+'px';tip.style.top=top+'px';
-  }
-  function show(el){
-    var t=el.getAttribute('data-tip');if(!t){return;}
-    tip.textContent=t;tip.classList.add('show');place(el);
-  }
-  function hide(){tip.classList.remove('show');}
-  function near(e){return e.target&&e.target.closest?e.target.closest('.lx-help'):null;}
-  document.addEventListener('mouseover',function(e){var el=near(e);if(el){show(el);}});
-  document.addEventListener('mouseout',function(e){if(near(e)){hide();}});
-  document.addEventListener('focusin',function(e){var el=near(e);if(el){show(el);}});
-  document.addEventListener('focusout',hide);
-  window.addEventListener('scroll',hide,{passive:true});
-  window.addEventListener('resize',hide);
-})();
-(function(){
-  if(!window.Chart){return;}
-  var LINE='rgba(0,0,0,.08)';
-  var INK2='#6E6E73';
-  Chart.defaults.font.family='-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif';
-  Chart.defaults.font.size=11.5;
-  Chart.defaults.color=INK2;
-  var tipStyle={backgroundColor:'rgba(29,29,31,.94)',padding:12,cornerRadius:12,
-    titleColor:'#FFFFFF',bodyColor:'#E8E8ED',borderWidth:0,displayColors:true};
-  new Chart(document.getElementById('lxChartLift'),{
-    type:'bar',data:{"labels": ["LojikVantage(TM) ARCHE(TM) \u2014 startup breakout lift", "PitchBook published benchmark \u2014 startup breakout lift", "LojikVantage(TM) PHRONESIS(TM) \u2014 manager breakout lift", "Preqin / CEPRES track-record rank \u2014 manager breakout lift", "PitchBook deal-volume league \u2014 manager breakout lift"], "datasets": [{"label": "Top-decile breakout lift (x)", "data": [4.86, 1.66, 2.1, 1.92, 1.43], "backgroundColor": ["#0071E3", "#A1A1A6", "#0071E3", "#A1A1A6", "#A1A1A6"], "borderRadius": 6, "barPercentage": 0.74, "categoryPercentage": 0.82}]},
-    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:tipStyle},
-      scales:{x:{beginAtZero:true,grid:{color:LINE},ticks:{callback:function(v){return v+'x';}}},
-              y:{grid:{display:false},ticks:{font:{size:11}}}}}
-  });
-  new Chart(document.getElementById('lxChartTrajectory'),{
-    type:'line',data:{"labels": ["2005", "2007", "2010", "2012", "2026", "2026-Q4"], "datasets": [{"label": "LojikVantage(TM) SOPHIA(TM)", "data": [0.75, 0.69, 0.74, 0.76, 0.6, 0.6], "borderColor": "#0071E3", "backgroundColor": "#0071E3", "borderWidth": 3, "tension": 0.3, "pointRadius": 3, "pointHoverRadius": 6, "fill": false}, {"label": "LojikVantage(TM) PHRONESIS(TM)", "data": [0.75, 0.69, 0.74, 0.75, 0.6, 0.6], "borderColor": "#1D8348", "backgroundColor": "#1D8348", "borderWidth": 3, "tension": 0.3, "pointRadius": 3, "pointHoverRadius": 6, "fill": false}, {"label": "Preqin / CEPRES track-record rank", "data": [0.61, 0.62, 0.67, 0.67, 0.55, 0.54], "borderColor": "#A1A1A6", "backgroundColor": "#A1A1A6", "borderWidth": 2, "tension": 0.3, "pointRadius": 3, "pointHoverRadius": 6, "fill": false}, {"label": "PitchBook exit-predictor benchmark", "data": [0.62, 0.64, 0.7, 0.71, 0.57, 0.56], "borderColor": "#B45309", "backgroundColor": "#B45309", "borderWidth": 2, "tension": 0.3, "pointRadius": 3, "pointHoverRadius": 6, "fill": false}]},
-    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'circle',padding:14}},
-               tooltip:tipStyle},
-      scales:{y:{suggestedMin:0.5,suggestedMax:0.85,grid:{color:LINE}},
-              x:{grid:{display:false}}}}
-  });
-})();
-</script>
+<h1>LojikVantage Public Audit Ledger</h1>
+<p>Masked, salt-committed prediction cohorts published by LojikVantage (LojikX).</p>
+<p>Every <b>OPEN</b> row is masked as <code>[LOCKED UNTIL WIN - ID ...]</code> until a verified real-world post-prediction win event is confirmed. Real entity names, scores, ranks and dollar amounts never appear in this public tree.</p>
+<h2>Cohorts</h2>
+<ul>
+<li><a>predictions/2026-10_LOJIK_AUDIT_LEDGER.csv</a> &mdash; prediction date 2026-10-22 (75 picks, all open)</li>
+<li><a>predictions/2026-11_LOJIK_AUDIT_LEDGER.csv</a> &mdash; prediction date 2026-11-22 (75 picks, all open)</li>
+<li><a>predictions/2026-12_LOJIK_AUDIT_LEDGER.csv</a> &mdash; prediction date 2026-12-02 (75 picks, all open)</li>
+</ul>
+<h2>Scorecard</h2>
+<p><a>scorecard/monthly_scorecard_summary.csv</a> &mdash; aggregate monthly evaluation (hits, open tracking, closed misses).</p>
+<p><a>scorecard/verified_sample_wins.csv</a> &mdash; verified win sample (released identities only).</p>
+<h2>Manifest</h2>
+<p><a>predictions/manifest.json</a> &mdash; per-month SHA-256 and byte counts for byte-for-byte verification.</p>
+<p><em>Generated and sealed by the LojikVantage AutoLedger Sync. This is a proof ledger only; it is not investment advice.</em></p>
 </body>
 </html>

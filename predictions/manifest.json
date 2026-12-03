@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "product": "LojikVantage",
   "vendor": "LojikX",
-  "generated_utc": "2026-12-03T03:34:28+00:00",
+  "generated_utc": "2026-12-02T15:07:57+00:00",
   "current_month": "2026-12",
   "cap_rows_per_month": 75,
   "prediction_horizon_months": 60,
@@ -50,17 +50,17 @@
       "ledger_file": "predictions/2026-12_LOJIK_AUDIT_LEDGER.csv",
       "rows": 75,
       "bytes": 15626,
-      "sha256": "e94ebc0a41105aa0f32442963a2a88fbf02a3b52c846d93a60e63d1222ac5f16",
+      "sha256": "c73c12390091fd4406a37d8f653606464f73a8d08af0d2f58e4f680c36340066",
       "ledger_bytes": 15626,
-      "ledger_sha256": "e94ebc0a41105aa0f32442963a2a88fbf02a3b52c846d93a60e63d1222ac5f16",
-      "prediction_date": "2026-12-03",
+      "ledger_sha256": "c73c12390091fd4406a37d8f653606464f73a8d08af0d2f58e4f680c36340066",
+      "prediction_date": "2026-12-02",
       "confirmed_wins": 0,
       "open_tracking": 75,
       "closed_misses": 0,
       "win_rate_pct": "",
-      "horizon_end": "2031-12-03",
+      "horizon_end": "2031-12-02",
       "picks": 75,
-      "status": "OPEN \u2014 0 CONFIRMED WINS / 75 OPEN TRACKING / 0 CLOSED MISSES (HORIZON 2031-12-03)"
+      "status": "OPEN \u2014 0 CONFIRMED WINS / 75 OPEN TRACKING / 0 CLOSED MISSES (HORIZON 2031-12-02)"
     }
   ]
 }

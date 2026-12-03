@@ -1,6 +1,5 @@
-# Every published byte is hashed in predictions/manifest.json.
-* text=auto eol=lf
-*.csv text eol=lf
-*.json text eol=lf
-*.md text eol=lf
-*.html text eol=lf
+* text eol=lf
+
+*.db linguist-generated=true
+*.json linguist-generated=true
+*.csv linguist-generated=true
