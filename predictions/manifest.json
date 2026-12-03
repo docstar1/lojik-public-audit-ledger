@@ -62,5 +62,7 @@
       "picks": 75,
       "status": "OPEN \u2014 0 CONFIRMED WINS / 75 OPEN TRACKING / 0 CLOSED MISSES (HORIZON 2031-12-02)"
     }
-  ]
+  ],
+  "last_cloud_verified_utc": "2026-12-03 17:39 UTC",
+  "cloud_status": "GREEN"
 }
