@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "product": "LojikVantage",
   "vendor": "LojikX",
-  "generated_utc": "2026-12-02T15:07:57+00:00",
+  "generated_utc": "2026-12-04T23:06:39+00:00+00:00",
   "current_month": "2026-12",
   "cap_rows_per_month": 75,
   "prediction_horizon_months": 60,
@@ -63,6 +63,22 @@
       "status": "OPEN \u2014 0 CONFIRMED WINS / 75 OPEN TRACKING / 0 CLOSED MISSES (HORIZON 2031-12-02)"
     }
   ],
-  "last_cloud_verified_utc": "2026-12-03 17:39 UTC",
-  "cloud_status": "GREEN"
+  "last_cloud_verified_utc": "2026-12-04 23:06 UTC",
+  "cloud_status": "GREEN",
+  "seal_b": {
+    "seal_date": "2026-12-05",
+    "generated_utc": "2026-12-04T23:06:39+00:00+00:00",
+    "files": {
+      "seals/B/predictions_B.csv": {
+        "sha256": "35f9674b00a7ca243547cb5c56f5805fb208f0c6e7c90f736495a2c6c989703d",
+        "bytes": 1819
+      },
+      "seals/B/symmetry_report.md": {
+        "sha256": "5f245de9c2b011730dd2d4df93628f2c7f257e6955e2944748ac268f2841a5c8",
+        "bytes": 2520
+      }
+    },
+    "source_private_repo": "C:\\Users\\MY PC\\.antigravity\\venture capital framework",
+    "matched_pairs": 27
+  }
 }
