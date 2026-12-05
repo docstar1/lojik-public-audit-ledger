@@ -70,15 +70,27 @@
     "generated_utc": "2026-12-04T23:06:39+00:00+00:00",
     "files": {
       "seals/B/predictions_B.csv": {
-        "sha256": "35f9674b00a7ca243547cb5c56f5805fb208f0c6e7c90f736495a2c6c989703d",
+        "sha256": "603720baed14930d089dd80a2a51c719cae32b9acbe74ad44196b4cb2ff8a3ab",
         "bytes": 1819
       },
-      "seals/B/symmetry_report.md": {
-        "sha256": "5f245de9c2b011730dd2d4df93628f2c7f257e6955e2944748ac268f2841a5c8",
-        "bytes": 2520
+      "seals/B/merkle_root.txt": {
+        "sha256": "1c783786bd32913d469a3c0638c2bd03a2f1974ebb7c9cbc1e3c00cd03d42eee",
+        "bytes": 65
+      },
+      "seals/B/grading_protocol.md": {
+        "sha256": "dfc4069c7a77c2a0c71139fbd3b5b042812384188219bb6b55ecf757daa1dce9",
+        "bytes": 1812
+      },
+      "seals/B/grader_hash.txt": {
+        "sha256": "d342484de7392bb6a3ccb20f4cad29ca535ffcfe43e245ea8374af8e1b34aa58",
+        "bytes": 65
       }
     },
     "source_private_repo": "C:\\Users\\MY PC\\.antigravity\\venture capital framework",
     "matched_pairs": 27
+  },
+  "seal_registry": {
+    "Seal A": "Withdrawn",
+    "Seal B": "Active"
   }
 }
