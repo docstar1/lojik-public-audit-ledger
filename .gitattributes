@@ -1,0 +1,5 @@
+* text eol=lf
+
+*.db linguist-generated=true
+*.json linguist-generated=true
+*.csv linguist-generated=true

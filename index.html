@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>LojikVantage Public Audit Ledger</title>
+<body>
+<h1>LojikVantage Public Audit Ledger</h1>
+<p>Masked, salt-committed prediction cohorts published by LojikVantage (LojikX).</p>
+<p>Every <b>OPEN</b> row is masked as <code>[LOCKED UNTIL WIN - ID ...]</code> until a verified real-world post-prediction win event is confirmed. Real entity names, scores, ranks and dollar amounts never appear in this public tree.</p>
+<h2>Cohorts</h2>
+<ul>
+<li><a>predictions/2026-10_LOJIK_AUDIT_LEDGER.csv</a> &mdash; prediction date 2026-10-22 (75 picks, all open)</li>
+<li><a>predictions/2026-11_LOJIK_AUDIT_LEDGER.csv</a> &mdash; prediction date 2026-11-22 (75 picks, all open)</li>
+<li><a>predictions/2026-12_LOJIK_AUDIT_LEDGER.csv</a> &mdash; prediction date 2026-12-02 (75 picks, all open)</li>
+</ul>
+<h2>Scorecard</h2>
+<p><a>scorecard/monthly_scorecard_summary.csv</a> &mdash; aggregate monthly evaluation (hits, open tracking, closed misses).</p>
+<p><a>scorecard/verified_sample_wins.csv</a> &mdash; verified win sample (released identities only).</p>
+<h2>Manifest</h2>
+<p><a>predictions/manifest.json</a> &mdash; per-month SHA-256 and byte counts for byte-for-byte verification.</p>
+
+<h2>Symmetry Proof &amp; Forward Predictions (Seal B)</h2>
+<p><a>seals/B/symmetry_report.md</a> &mdash; <b>Symmetry Proof</b> &mdash; sealed institutional symmetry audit artifact.</p>
+<p><a>seals/B/predictions_B.csv</a> &mdash; <b>A-Priori Predictions</b> &mdash; Seal B forward predictions (masked cohort).</p>
+<p><a>seals/A/CORRECTION.md</a> &mdash; <b>Institutional Seal A Correction</b> &mdash; withdrawn-as-evidence correction notice.</p>
+
+<p><em>Generated and sealed by the LojikVantage AutoLedger Sync. This is a proof ledger only; it is not investment advice.</em></p>
+</body>
+</html>

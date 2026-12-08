@@ -1,0 +1,95 @@
+{
+  "cap_rows_per_month": 75,
+  "cloud_status": "GREEN",
+  "current_month": "2026-12",
+  "generated_utc": "2026-12-04T23:06:39+00:00",
+  "last_cloud_verified_utc": "2026-12-04T23:06:00+00:00",
+  "months": [
+    {
+      "bytes": 15626,
+      "closed_misses": 0,
+      "confirmed_wins": 0,
+      "file": "predictions/2026-10_predictions.csv",
+      "horizon_end": "2031-10-22",
+      "ledger_bytes": 15626,
+      "ledger_file": "predictions/2026-10_LOJIK_AUDIT_LEDGER.csv",
+      "ledger_sha256": "dbf0040953422b0091d2566b56a95b3849b0cc275d32cb55afa29f0850c591fe",
+      "month": "2026-10",
+      "open_tracking": 75,
+      "picks": 75,
+      "prediction_date": "2026-10-22",
+      "rows": 75,
+      "sha256": "dbf0040953422b0091d2566b56a95b3849b0cc275d32cb55afa29f0850c591fe",
+      "status": "OPEN — 0 CONFIRMED WINS / 75 OPEN TRACKING / 0 CLOSED MISSES (HORIZON 2031-10-22)",
+      "win_rate_pct": ""
+    },
+    {
+      "bytes": 15626,
+      "closed_misses": 0,
+      "confirmed_wins": 0,
+      "file": "predictions/2026-11_predictions.csv",
+      "horizon_end": "2031-11-22",
+      "ledger_bytes": 15626,
+      "ledger_file": "predictions/2026-11_LOJIK_AUDIT_LEDGER.csv",
+      "ledger_sha256": "ea3f0e299443be2d61dfdfb55187fc14593d342d176973b09c2f4816d119b4ff",
+      "month": "2026-11",
+      "open_tracking": 75,
+      "picks": 75,
+      "prediction_date": "2026-11-22",
+      "rows": 75,
+      "sha256": "ea3f0e299443be2d61dfdfb55187fc14593d342d176973b09c2f4816d119b4ff",
+      "status": "OPEN — 0 CONFIRMED WINS / 75 OPEN TRACKING / 0 CLOSED MISSES (HORIZON 2031-11-22)",
+      "win_rate_pct": ""
+    },
+    {
+      "bytes": 15626,
+      "closed_misses": 0,
+      "confirmed_wins": 0,
+      "file": "predictions/2026-12_predictions.csv",
+      "horizon_end": "2031-12-02",
+      "ledger_bytes": 15626,
+      "ledger_file": "predictions/2026-12_LOJIK_AUDIT_LEDGER.csv",
+      "ledger_sha256": "c73c12390091fd4406a37d8f653606464f73a8d08af0d2f58e4f680c36340066",
+      "month": "2026-12",
+      "open_tracking": 75,
+      "picks": 75,
+      "prediction_date": "2026-12-02",
+      "rows": 75,
+      "sha256": "c73c12390091fd4406a37d8f653606464f73a8d08af0d2f58e4f680c36340066",
+      "status": "OPEN — 0 CONFIRMED WINS / 75 OPEN TRACKING / 0 CLOSED MISSES (HORIZON 2031-12-02)",
+      "win_rate_pct": ""
+    }
+  ],
+  "prediction_horizon_months": 60,
+  "product": "LojikVantage",
+  "schema_version": "1.1",
+  "seal_b": {
+    "files": {
+      "seals/B/grader_hash.txt": {
+        "bytes": 65,
+        "sha256": "d342484de7392bb6a3ccb20f4cad29ca535ffcfe43e245ea8374af8e1b34aa58"
+      },
+      "seals/B/grading_protocol.md": {
+        "bytes": 1812,
+        "sha256": "dfc4069c7a77c2a0c71139fbd3b5b042812384188219bb6b55ecf757daa1dce9"
+      },
+      "seals/B/merkle_root.txt": {
+        "bytes": 65,
+        "sha256": "1c783786bd32913d469a3c0638c2bd03a2f1974ebb7c9cbc1e3c00cd03d42eee"
+      },
+      "seals/B/predictions_B.csv": {
+        "bytes": 1819,
+        "sha256": "603720baed14930d089dd80a2a51c719cae32b9acbe74ad44196b4cb2ff8a3ab"
+      }
+    },
+    "generated_utc": "2026-12-04T23:06:39+00:00",
+    "matched_pairs": 27,
+    "seal_date": "2026-12-05"
+  },
+  "seal_registry": {
+    "Seal A": "Withdrawn",
+    "Seal B": "Active"
+  },
+  "total_months": 3,
+  "vendor": "LojikX"
+}

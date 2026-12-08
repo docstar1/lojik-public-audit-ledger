@@ -1,0 +1,12 @@
+evaluation_period,universe,our_top_decile_picks,our_hits,our_misses,our_hit_rate_pct,confirmed_wins,open_tracking,win_rate,our_breakout_lift,pitchbook_hits,pitchbook_misses,pitchbook_benchmark_lift,preqin_hits,preqin_misses,preqin_track_record_lift,capital_scale_hits,capital_scale_misses,capital_scale_lift,calstrs_net_irr_alpha,status
+2005-2008,521 VC managers (2005 vintage),53,21,32,39.62,21,0,39.62,1.6154,18,35,2.215,14,39,1.9464,19,34,1.9592,11.28,CLOSED — VERIFIED
+2007-2010,701 VC managers (2007 vintage),71,23,48,32.39,23,0,32.39,1.1706,21,50,1.4268,14,57,1.9558,21,50,1.1344,11.28,CLOSED — VERIFIED
+2010-2013,978 VC managers (2010 vintage),98,38,60,38.78,38,0,38.78,2.1837,35,63,2.0571,16,82,1.9732,36,62,2.1086,11.28,CLOSED — VERIFIED
+2012-2015,"1,439 VC managers (2012 vintage)",144,51,93,35.42,51,0,35.42,2.4611,49,95,2.4057,22,122,1.7601,50,94,2.1144,11.28,CLOSED — VERIFIED
+2013-2015,"14,658 venture-backed companies",1466,108,1358,7.37,108,0,7.37,4.8642,37,1429,1.66,73,1393,3.2878,,,,11.28,CLOSED — VERIFIED
+2026-10,Monthly prediction cohort (top decile),75,0,0,0.0,0,75,,,,,,,,,,,,,OPEN — 0 CONFIRMED WINS / 75 OPEN TRACKING / 0 CLOSED MISSES (HORIZON 2031-10-22)
+2026-11,Monthly prediction cohort (top decile),75,0,0,0.0,0,75,,,,,,,,,,,,,OPEN — 0 CONFIRMED WINS / 75 OPEN TRACKING / 0 CLOSED MISSES (HORIZON 2031-11-22)
+2026-12,Monthly prediction cohort (top decile),75,0,0,0.0,0,75,,,,,,,,,,,,,OPEN — 0 CONFIRMED WINS / 75 OPEN TRACKING / 0 CLOSED MISSES (HORIZON 2031-12-02)
+2027-01,Monthly prediction cohort (top decile),,,,,,,,,,,,,,,,,,,OPEN — EVALUATED MONTHLY (NEXT: 2027-02-28)
+2027-02,Monthly prediction cohort (top decile),,,,,,,,,,,,,,,,,,,OPEN — EVALUATED MONTHLY (NEXT: 2027-03-31)
+2027-03,Monthly prediction cohort (top decile),,,,,,,,,,,,,,,,,,,OPEN — EVALUATED MONTHLY (NEXT: 2027-04-30)
